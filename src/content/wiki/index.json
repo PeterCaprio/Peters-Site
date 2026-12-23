@@ -1,0 +1,562 @@
+{
+ "syncedAt": "2026-12-23T01:41:00.388Z",
+ "regions": [
+  {
+   "name": "San Francisco Bay Area Geography",
+   "groups": [
+    {
+     "name": "Mountains",
+     "articles": [
+      {
+       "title": "Rocky Ridge (California)",
+       "label": "Rocky Ridge (California)",
+       "slug": "rocky-ridge-california",
+       "url": "https://en.wikipedia.org/wiki/Rocky_Ridge_(California)",
+       "description": "Mountain in SF Bay Area",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Rocky_Ridge_Sunset.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Rocky_Ridge_Sunset.png"
+       }
+      },
+      {
+       "title": "Las Trampas Peak",
+       "label": "Las Trampas Peak",
+       "slug": "las-trampas-peak",
+       "url": "https://en.wikipedia.org/wiki/Las_Trampas_Peak",
+       "description": "Mountain in SF Bay Area Coast Ranges",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Las_Trampas_Peak_from_Oak_Savanna_on_its_slopes.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Las_Trampas_Peak_from_Oak_Savanna_on_its_slopes.png"
+       }
+      },
+      {
+       "title": "Las Trampas Ridge",
+       "label": "Las Trampas Ridge",
+       "slug": "las-trampas-ridge",
+       "url": "https://en.wikipedia.org/wiki/Las_Trampas_Ridge",
+       "description": "Ridge in western Contra Costa County, California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Las_Trampas_Ridge.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Las_Trampas_Ridge.png"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Walnut Creek Watershed",
+     "articles": [
+      {
+       "title": "Las Trampas Creek",
+       "label": "Las Trampas Creek",
+       "slug": "las-trampas-creek",
+       "url": "https://en.wikipedia.org/wiki/Las_Trampas_Creek",
+       "description": "River in California, United States",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Las_Trampas_Creek.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Las_Trampas_Creek.jpg"
+       }
+      },
+      {
+       "title": "Grizzly Creek, Contra Costa County",
+       "label": "Grizzly Creek",
+       "slug": "grizzly-creek-contra-costa-county",
+       "url": "https://en.wikipedia.org/wiki/Grizzly_Creek%2C_Contra_Costa_County",
+       "description": "Stream in California, US",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Upper_Grizzly_Creek.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Upper_Grizzly_Creek.jpg"
+       }
+      },
+      {
+       "title": "Lafayette Creek (California)",
+       "label": "Lafayette Creek (California)",
+       "slug": "lafayette-creek-california",
+       "url": "https://en.wikipedia.org/wiki/Lafayette_Creek_(California)",
+       "description": "Stream in Contra Costa County",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Lafayette_Creek_(small).png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Lafayette_Creek_(small).png"
+       }
+      },
+      {
+       "title": "Tice Creek",
+       "label": "Tice Creek",
+       "slug": "tice-creek",
+       "url": "https://en.wikipedia.org/wiki/Tice_Creek",
+       "description": "River in California, United States",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Tice_Creek_in_Rossmoor%2C_California.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Tice_Creek_in_Rossmoor%2C_California.png"
+       }
+      },
+      {
+       "title": "Bollinger Canyon Creek",
+       "label": "Bollinger Canyon Creek",
+       "slug": "bollinger-canyon-creek",
+       "url": "https://en.wikipedia.org/wiki/Bollinger_Canyon_Creek",
+       "description": "Creek in Central California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Horseshoe_bend_in_Bollinger_Canyon_Creek.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Horseshoe_bend_in_Bollinger_Canyon_Creek.jpg"
+       }
+      },
+      {
+       "title": "Reliez Creek",
+       "label": "Reliez Creek",
+       "slug": "reliez-creek",
+       "url": "https://en.wikipedia.org/wiki/Reliez_Creek",
+       "description": "Creek in the San Francisco Bay Area",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Reliez_Creek_with_canopy.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Reliez_Creek_with_canopy.png"
+       }
+      }
+     ]
+    },
+    {
+     "name": "San Leandro Creek Watershed",
+     "articles": [
+      {
+       "title": "Buckhorn Creek (California)",
+       "label": "Buckhorn Creek (California)",
+       "slug": "buckhorn-creek-california",
+       "url": "https://en.wikipedia.org/wiki/Buckhorn_Creek_(California)",
+       "description": "Creek in Central California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Trail_Crossing_Buckhorn_Creek.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Trail_Crossing_Buckhorn_Creek.png"
+       }
+      },
+      {
+       "title": "Kaiser Creek",
+       "label": "Kaiser Creek",
+       "slug": "kaiser-creek",
+       "url": "https://en.wikipedia.org/wiki/Kaiser_Creek",
+       "description": "River in California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Kaiser_Creek_falling_over_sandstone.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Kaiser_Creek_falling_over_sandstone.jpg"
+       }
+      },
+      {
+       "title": "Redwood Creek (Contra Costa County)",
+       "label": "Redwood Creek (Contra Costa County)",
+       "slug": "redwood-creek-contra-costa-county",
+       "url": "https://en.wikipedia.org/wiki/Redwood_Creek_(Contra_Costa_County)",
+       "description": "Creek in San Francisco Bay Area",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Redwood_Creek_Confluence.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Redwood_Creek_Confluence.jpg"
+       }
+      },
+      {
+       "title": "East Bay Redwoods",
+       "label": "East Bay Redwoods",
+       "slug": "east-bay-redwoods",
+       "url": "https://en.wikipedia.org/wiki/East_Bay_Redwoods",
+       "description": "Isolated population of coast redwoods",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Redwood_Trees.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Redwood_Trees.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "name": "San Lorenzo Creek Watershed",
+     "articles": [
+      {
+       "title": "Cull Creek",
+       "label": "Cull Creek",
+       "slug": "cull-creek",
+       "url": "https://en.wikipedia.org/wiki/Cull_Creek",
+       "description": "Creek in California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Upper_Branch_of_Cull_Creek.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Upper_Branch_of_Cull_Creek.png"
+       }
+      }
+     ]
+    },
+    {
+     "name": "San Pablo Creek Watershed",
+     "articles": [
+      {
+       "title": "Bear Creek (Contra Costa County)",
+       "label": "Bear Creek (Contra Costa County)",
+       "slug": "bear-creek-contra-costa-county",
+       "url": "https://en.wikipedia.org/wiki/Bear_Creek_(Contra_Costa_County)",
+       "description": "Creek in Contra Costa County, California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Bear_Creek_in_Briones.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Bear_Creek_in_Briones.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sierra Nevada Geography",
+   "groups": [
+    {
+     "name": "Kaweah River Watershed",
+     "articles": [
+      {
+       "title": "Cliff Creek",
+       "label": "Cliff Creek",
+       "slug": "cliff-creek",
+       "url": "https://en.wikipedia.org/wiki/Cliff_Creek",
+       "description": "Creek in Sierra Nevada mountains",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Cliff_Creek_Pool.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Cliff_Creek_Pool.jpg"
+       }
+      },
+      {
+       "title": "Monarch Creek",
+       "label": "Monarch Creek",
+       "slug": "monarch-creek",
+       "url": "https://en.wikipedia.org/wiki/Monarch_Creek",
+       "description": "River in California, United States",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Monarch_Creek_Cataracts.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Monarch_Creek_Cataracts.png"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Sequoia National Park",
+     "articles": [
+      {
+       "title": "Empire Mountain",
+       "label": "Empire Mountain",
+       "slug": "empire-mountain",
+       "url": "https://en.wikipedia.org/wiki/Empire_Mountain",
+       "description": "Mountain in California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Empire_Mountain_in_Mineral_King.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Empire_Mountain_in_Mineral_King.jpg"
+       }
+      },
+      {
+       "title": "Farewell Gap",
+       "label": "Farewell Gap",
+       "slug": "farewell-gap",
+       "url": "https://en.wikipedia.org/wiki/Farewell_Gap",
+       "description": "Mountain pass in California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Farewell_Gap_from_Mineral_King.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Farewell_Gap_from_Mineral_King.jpg"
+       }
+      },
+      {
+       "title": "White Chief Canyon",
+       "label": "White Chief Canyon",
+       "slug": "white-chief-canyon",
+       "url": "https://en.wikipedia.org/wiki/White_Chief_Canyon",
+       "description": "Valley in California, United States",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/White_Chief.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:White_Chief.png"
+       }
+      },
+      {
+       "title": "Timber Gap (California)",
+       "label": "Timber Gap (California)",
+       "slug": "timber-gap-california",
+       "url": "https://en.wikipedia.org/wiki/Timber_Gap_(California)",
+       "description": "Mountain Pass in California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Timber_Gap.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Timber_Gap.png"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Kings Canyon National Park",
+     "articles": [
+      {
+       "title": "Avalanche Pass (California)",
+       "label": "Avalanche Pass (California)",
+       "slug": "avalanche-pass-california",
+       "url": "https://en.wikipedia.org/wiki/Avalanche_Pass_(California)",
+       "description": "Mountain Pass in California",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Foxtail_Pines_on_Avalanche_Pass.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Foxtail_Pines_on_Avalanche_Pass.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Sequoia Groves",
+     "articles": [
+      {
+       "title": "Redwood Meadow Grove (Sequoia National Park)",
+       "label": "Redwood Meadow Grove (Sequoia National Park)",
+       "slug": "redwood-meadow-grove-sequoia-national-park",
+       "url": "https://en.wikipedia.org/wiki/Redwood_Meadow_Grove_(Sequoia_National_Park)",
+       "description": "Grove of Giant Sequoia in Sequoia National Park",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Redwood_Meadow.jpg?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Redwood_Meadow.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Colorado Geography",
+   "groups": [
+    {
+     "name": "Mountains",
+     "articles": [
+      {
+       "title": "Arthur's Rock",
+       "label": "Arthur's Rock",
+       "slug": "arthur-s-rock",
+       "url": "https://en.wikipedia.org/wiki/Arthur's_Rock",
+       "description": "Mountain near Fort Collins in Colorado",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Arthur's_Rock_Canyon.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Arthur's_Rock_Canyon.png"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Streams",
+     "articles": [
+      {
+       "title": "Goose Creek (South Platte River)",
+       "label": "Goose Creek (South Platte River)",
+       "slug": "goose-creek-south-platte-river",
+       "url": "https://en.wikipedia.org/wiki/Goose_Creek_(South_Platte_River)",
+       "description": "South Platte River tributary",
+       "thumb": {
+        "src": "https://en.wikipedia.org/wiki/Special:FilePath/Goose_Creek_in_Lost_Creek.png?width=500",
+        "page": "https://en.wikipedia.org/wiki/File:Goose_Creek_in_Lost_Creek.png"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "gallery": [
+  {
+   "file": "File:Headwaters of the Kaweah.jpg",
+   "caption": "The Hamilton Lakes basin, Valhalla Cliffs, Eagle Scout Peak and Black Kaweah seen from the Over-the-Hill trail in the canyon of the Middle Fork Kaweah",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Headwaters_of_the_Kaweah.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Headwaters_of_the_Kaweah.jpg"
+  },
+  {
+   "file": "File:Foxtail Pines on Avalanche Pass.jpg",
+   "caption": "My brother and our friend among a forest of Ancient Foxtail Pines on Avalanche Pass in Kings Canyon",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Foxtail_Pines_on_Avalanche_Pass.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Foxtail_Pines_on_Avalanche_Pass.jpg"
+  },
+  {
+   "file": "File:Elizabeth Pass.jpg",
+   "caption": "A rainstorm over the Southern Sierras, as seen from Elizabeth Pass",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Elizabeth_Pass.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Elizabeth_Pass.jpg"
+  },
+  {
+   "file": "File:Glacier Ridge.png",
+   "caption": "Glacier Ridge as seen from Avalanche Pass",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Glacier_Ridge.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Glacier_Ridge.png"
+  },
+  {
+   "file": "File:Redwood Meadow.jpg",
+   "caption": "Sequoias and Cedars surround the aptly-named Redwood Meadow in the canyon of the Middle Fork",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Redwood_Meadow.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Redwood_Meadow.jpg"
+  },
+  {
+   "file": "File:White Chief.png",
+   "caption": "A beautiful mosaic of caprock and granite geology in the big meadow of White Chief Canyon",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/White_Chief.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:White_Chief.png"
+  },
+  {
+   "file": "File:Farewell Gap from Mineral King.jpg",
+   "caption": "Farewell Gap, the southern end of the Mineral King valley, at sunset",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Farewell_Gap_from_Mineral_King.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Farewell_Gap_from_Mineral_King.jpg"
+  },
+  {
+   "file": "File:Mortars on Monarch Creek.jpg",
+   "caption": "Ancient mortars created by Native Californians in a granite boulder along a mountain stream in the Mineral King Valley",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Mortars_on_Monarch_Creek.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Mortars_on_Monarch_Creek.jpg"
+  },
+  {
+   "file": "File:Monarch Creek Cataracts.png",
+   "caption": "Monarch Creek descends through the lush Groundhog Meadows in a series of stunning cataracts on its way to the Mineral King Valley",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Monarch_Creek_Cataracts.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Monarch_Creek_Cataracts.png"
+  },
+  {
+   "file": "File:Empire Mountain and Sawtooth.png",
+   "caption": "Empire Mountain and Sawtooth Peak seen from Miner's Nose",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Empire_Mountain_and_Sawtooth.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Empire_Mountain_and_Sawtooth.png"
+  },
+  {
+   "file": "File:Empire Mountain in Mineral King.jpg",
+   "caption": "Empire Mountain seen through subalpine forest on the Crystal Lakes trail",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Empire_Mountain_in_Mineral_King.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Empire_Mountain_in_Mineral_King.jpg"
+  },
+  {
+   "file": "File:Headwaters of Cliff Creek.jpg",
+   "caption": "Immense granite cliffs and waterfalls on the Great Western Divide. Sawtooth Peak, Spring and Cyclamen lakes and the creek that connects them can be seen in this view from Black Rock Pass",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Headwaters_of_Cliff_Creek.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Headwaters_of_Cliff_Creek.jpg"
+  },
+  {
+   "file": "File:Columbine Lake and Mount Whitney.jpg",
+   "caption": "Columbine Lake, a massive and deep alpine lake below Sawtooth Peak at the head of Cliff Creek as seen from Sawtooth Pass. The deep Upper Kern River Canyon, Mount Whitney and its surrounding high country are all visible in the far distance",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Columbine_Lake_and_Mount_Whitney.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Columbine_Lake_and_Mount_Whitney.jpg"
+  },
+  {
+   "file": "File:Cliff Creek.png",
+   "caption": "Cliff Creek at its junction with the Timber Gap-Redwood meadow trail",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Cliff_Creek.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Cliff_Creek.png"
+  },
+  {
+   "file": "File:East Fork Kaweah and the Mineral King Valley.jpg",
+   "caption": "The Mineral King valley in bloom in the early summer from the Timber Gap trail",
+   "region": "Sierra Nevada Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/East_Fork_Kaweah_and_the_Mineral_King_Valley.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:East_Fork_Kaweah_and_the_Mineral_King_Valley.jpg"
+  },
+  {
+   "file": "File:Kaiser Creek falling over sandstone.jpg",
+   "caption": "A beautiful and secluded cataract in the oak-laurel forest along Kaiser Creek near my home in Contra Costa County, California",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Kaiser_Creek_falling_over_sandstone.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Kaiser_Creek_falling_over_sandstone.jpg"
+  },
+  {
+   "file": "File:South from Rocky Ridge.png",
+   "caption": "A view south from Rocky Ridge into the beautiful hilly woodland of the East Bay",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/South_from_Rocky_Ridge.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:South_from_Rocky_Ridge.png"
+  },
+  {
+   "file": "File:Rocky Ridge Sunset.png",
+   "caption": "An exceptionally rare and beautiful event in the Bay Area: a summer monsoon rainstorm",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Rocky_Ridge_Sunset.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Rocky_Ridge_Sunset.png"
+  },
+  {
+   "file": "File:Grizzly Creek Canyon in April.jpg",
+   "caption": "The heavily forested upper canyon of Grizzly Creek, with Las Trampas Peak in the back",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Grizzly_Creek_Canyon_in_April.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Grizzly_Creek_Canyon_in_April.jpg"
+  },
+  {
+   "file": "File:Rocky Ridge from Las Trampas.jpg",
+   "caption": "Taken during my run along the length of Las Trampas Ridge in peak flower season in April. Rocky Ridge is a huge feature of the East Bay's geography",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Rocky_Ridge_from_Las_Trampas.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Rocky_Ridge_from_Las_Trampas.jpg"
+  },
+  {
+   "file": "File:Steep Canyon on Las Trampas Ridge.jpg",
+   "caption": "A photo of a lovely forested canyon along Las Trampas Ridge",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Steep_Canyon_on_Las_Trampas_Ridge.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Steep_Canyon_on_Las_Trampas_Ridge.jpg"
+  },
+  {
+   "file": "File:Redwood Trees.jpg",
+   "caption": "The East Bay Redwoods lit up by the light of a summer evening",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Redwood_Trees.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Redwood_Trees.jpg"
+  },
+  {
+   "file": "File:Bloom on the Ridge.png",
+   "caption": "California Poppies and Lupine blooming on Rocky Ridge",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Bloom_on_the_Ridge.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Bloom_on_the_Ridge.png"
+  },
+  {
+   "file": "File:Las Trampas Peak Environs.png",
+   "caption": "Late spring in upper Bollinger Canyon",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Las_Trampas_Peak_Environs.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Las_Trampas_Peak_Environs.png"
+  },
+  {
+   "file": "File:Oak Savanna on Rocky Ridge.png",
+   "caption": "Rolling oak savanna outside of Moraga, California",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Oak_Savanna_on_Rocky_Ridge.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Oak_Savanna_on_Rocky_Ridge.png"
+  },
+  {
+   "file": "File:View of the head of Las Trampas Creek Canyon.jpg",
+   "caption": "May in the Las Trampas Creek canyon",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/View_of_the_head_of_Las_Trampas_Creek_Canyon.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:View_of_the_head_of_Las_Trampas_Creek_Canyon.jpg"
+  },
+  {
+   "file": "File:View of the San Fransico Bay and San Leandro Creek watershed from Rocky Ridge.png",
+   "caption": "The San Leandro Creek watershed, San Francisco Bay and San Francisco Peninsula seen from the highest point of Rocky Ridge",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/View_of_the_San_Fransico_Bay_and_San_Leandro_Creek_watershed_from_Rocky_Ridge.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:View_of_the_San_Fransico_Bay_and_San_Leandro_Creek_watershed_from_Rocky_Ridge.png"
+  },
+  {
+   "file": "File:San Leandro Creek redwoods during rainstorm.jpg",
+   "caption": "The upper portions of San Leandro Creek run through the stunning East Bay Redwoods",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/San_Leandro_Creek_redwoods_during_rainstorm.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:San_Leandro_Creek_redwoods_during_rainstorm.jpg"
+  },
+  {
+   "file": "File:Sunset on Las Trampas Peak.jpg",
+   "caption": "A summer sunset under a Coast live oak atop Las Trampas Peak",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Sunset_on_Las_Trampas_Peak.jpg?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Sunset_on_Las_Trampas_Peak.jpg"
+  },
+  {
+   "file": "File:Mount Diablo, Las Trampas Peak and Rocky Ridge.png",
+   "caption": "Mount Diablo and Rocky Ridge from the Berkeley Hills",
+   "region": "San Francisco Bay Area Geography",
+   "src": "https://en.wikipedia.org/wiki/Special:FilePath/Mount_Diablo%2C_Las_Trampas_Peak_and_Rocky_Ridge.png?width=960",
+   "page": "https://en.wikipedia.org/wiki/File:Mount_Diablo%2C_Las_Trampas_Peak_and_Rocky_Ridge.png"
+  }
+ ]
+}

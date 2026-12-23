@@ -2,6 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Changed after the build:** Peter reads on Wikipedia. The article import, cleaner and on-site reader
+> (parts of Tasks 3 and 4) were removed; cards link to Wikipedia. The spec is current.
+
 **Goal:** A static personal hub with Peter's Wikipedia articles, GitHub projects and photography.
 
 **Architecture:** A Node sync script reads the Wikipedia user page and its articles into committed JSON; Astro builds static pages from that JSON and a hand-edited projects file. GitHub Actions deploys to Pages and re-syncs weekly.

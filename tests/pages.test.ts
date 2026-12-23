@@ -4,17 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { withBase } from '../src/lib/wiki';
 
-test('withBase prefixes only root-relative hrefs', () => {
-  const html = '<a href="/writing/x/">a</a><a href="#n">b</a><a href="https://e.org/">c</a><img src="//u.org/a.jpg">';
-  expect(withBase(html, '/Peters-Site/')).toBe(
-    '<a href="/Peters-Site/writing/x/">a</a><a href="#n">b</a><a href="https://e.org/">c</a><img src="//u.org/a.jpg">');
-});
-
-describe('built writing pages', () => {
+describe('built writing page', () => {
   const out = mkdtempSync(join(tmpdir(), 'dist-'));
-  const page = (p: string) => parse(readFileSync(join(out, p), 'utf8'));
+  const index = () => parse(readFileSync(join(out, 'writing/index.html'), 'utf8'));
   beforeAll(() => {
     // Vitest exports these for itself; inherited, they would override the site's own build settings.
     const { BASE_URL, MODE, DEV, PROD, SSR, NODE_ENV, ...clean } = process.env;
@@ -23,18 +16,15 @@ describe('built writing pages', () => {
     });
   }, 120_000);
 
-  test('index has a heading per region and group', () => {
-    const index = page('writing/index.html');
-    expect(index.querySelectorAll('h2').map((h) => h.textContent.trim())).toContain('Test Region');
-    expect(index.querySelectorAll('h3').map((h) => h.textContent.trim())).toEqual(expect.arrayContaining(['Peaks', 'Streams']));
+  test('has a heading per region and group', () => {
+    expect(index().querySelectorAll('h2').map((h) => h.textContent.trim())).toContain('Test Region');
+    expect(index().querySelectorAll('h3').map((h) => h.textContent.trim())).toEqual(expect.arrayContaining(['Peaks', 'Streams']));
   });
-  test('an article without an image gets a contour placeholder', () => {
-    expect(page('writing/index.html').querySelectorAll('.contour-placeholder')).toHaveLength(1);
+  test('cards open the article on Wikipedia', () => {
+    expect(index().querySelector('a[href="https://en.wikipedia.org/wiki/Some_Peak"] img')).not.toBeNull();
+    expect(index().querySelector('a[href="https://en.wikipedia.org/wiki/Bare_Creek"] .contour-placeholder')).not.toBeNull();
   });
-  test('articles credit Wikipedia and link history', () => {
-    const article = page('writing/some-peak/index.html');
-    expect(article.textContent).toContain('CC BY-SA 4.0');
-    expect(article.querySelector('a[href*="action=history"]')).not.toBeNull();
-    expect(article.querySelector('a[href="/Peters-Site/writing/bare-creek/"]')).not.toBeNull();
+  test('gallery photos link to their file page for credit', () => {
+    expect(index().querySelector('figure a[href="https://en.wikipedia.org/wiki/File:A.jpg"]')).not.toBeNull();
   });
 });

@@ -20,12 +20,12 @@ npm run dev
 ```bash
 npm run sync
 ```
-This rewrites `src/content/wiki`; commit the result. It also runs every Monday through GitHub Actions.
-If anything fails (including Wikimedia's "too many requests"), the old content is left as it was.
+This rewrites `src/content/wiki/index.json` (links, thumbnails, gallery); commit the result. It also runs every Monday
+through GitHub Actions. If Wikipedia refuses the thumbnail requests, the links still update and earlier thumbnails stay.
 
 ## Publish
 1. On GitHub: Settings → Pages → Source: **GitHub Actions**.
 2. Merge to `main`. The Deploy workflow tests, builds and publishes.
 
 ## Credits
-Article text is by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Thumbnails and photos come from Wikipedia and Wikimedia Commons; each links to its credit and license.

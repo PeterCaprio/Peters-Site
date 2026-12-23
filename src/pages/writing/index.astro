@@ -12,7 +12,7 @@ const userPage = 'https://en.wikipedia.org/wiki/User:Peter_J._Caprio';
   <header class="page-head contours">
     <div class="wrap">
       <h1>Writing</h1>
-      <p>Wikipedia articles, arranged as on <a href={userPage}>my user page</a>.</p>
+      <p>Wikipedia articles, arranged as on <a href={userPage}>my user page</a>. Each one opens on Wikipedia.</p>
       {regions.length > 1 && (
         <nav aria-label="Regions">
           {regions.map((r) => <a href={`#${slugify(r.name)}`}>{r.name}</a>)}
@@ -21,7 +21,7 @@ const userPage = 'https://en.wikipedia.org/wiki/User:Peter_J._Caprio';
     </div>
   </header>
 
-  {!regions.length && <p class="wrap">The articles have not been imported yet. They are listed on <a href={userPage}>Wikipedia</a>.</p>}
+  {!regions.length && <p class="wrap">No articles are listed yet. They are on <a href={userPage}>Wikipedia</a>.</p>}
 
   {regions.map((region) => (
     <section class="wrap region" id={slugify(region.name)}>
@@ -41,8 +41,8 @@ const userPage = 'https://en.wikipedia.org/wiki/User:Peter_J._Caprio';
             {getGallery(region.name).map((p) => (
               <li>
                 <figure>
-                  <img src={p.image!.src} width={p.image!.width} height={p.image!.height} alt={p.caption} loading="lazy" />
-                  <figcaption>{p.caption} <a href={p.image!.page}>{p.image!.credit}, {p.image!.license}</a></figcaption>
+                  <img src={p.src} width="960" height="640" alt={p.caption} loading="lazy" />
+                  <figcaption>{p.caption} <a href={p.page}>Credit and license</a></figcaption>
                 </figure>
               </li>
             ))}

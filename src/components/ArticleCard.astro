@@ -1,18 +1,17 @@
 ---
-import { href } from '../lib/url';
 import type { Entry } from '../lib/wiki';
 interface Props { entry: Entry }
 const { entry } = Astro.props;
 ---
 <li>
-  <a href={href(`writing/${entry.slug}/`)}>
+  <a href={entry.url}>
     {entry.thumb
-      ? <img class="shot" src={entry.thumb.src} width={entry.thumb.width} height={entry.thumb.height} alt="" loading="lazy" />
+      ? <img class="shot" src={entry.thumb.src} width="500" height="375" alt="" loading="lazy" />
       : <div class="shot contours contour-placeholder" />}
     <h4>{entry.label}</h4>
     {entry.description && <p>{entry.description}</p>}
   </a>
-  {entry.thumb && <a class="credit" href={entry.thumb.page}>Photo: {entry.thumb.credit}, {entry.thumb.license}</a>}
+  {entry.thumb && <a class="credit" href={entry.thumb.page}>Photo credit and license</a>}
 </li>
 
 <style>
