@@ -1,4 +1,5 @@
 // Builds src/content/wiki/index.json (links, thumbnails, gallery) from the user page. Run with `npm run sync`.
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -19,7 +20,7 @@ async function pageInfo(client, titles) {
   for (const batch of chunks(titles)) {
     const { query } = await client.getJson(api({
       action: 'query', titles: batch.join('|'), redirects: '1',
-      prop: 'pageimages|description', piprop: 'name', pilimit: '50',
+      prop: 'pageimages|description', piprop: 'name|thumbnail', pithumbsize: '500', pilimit: '50',
     }));
     const hop = (list, t) => list?.find((x) => x.from === t)?.to ?? t;
     for (const title of batch) {
@@ -30,10 +31,15 @@ async function pageInfo(client, titles) {
   return out;
 }
 
-/** A file's picture and the page that carries its credit and licence. Neither needs an API request. */
-function picture(name, width) {
-  const file = path(fileName(name));
-  return { src: `${WIKI}/wiki/Special:FilePath/${file.slice('File:'.length)}?width=${width}`, page: `${WIKI}/wiki/${file}` };
+/** The page that carries a file's credit and licence. */
+const filePage = (name) => `${WIKI}/wiki/${path(fileName(name))}`;
+
+/** Commons stores thumbnails under the first letters of the file name's MD5, so the address needs no request. */
+function commonsThumb(name, width) {
+  const file = fileName(name).slice('File:'.length).replace(/ /g, '_');
+  const hash = createHash('md5').update(file).digest('hex');
+  const encoded = encodeURIComponent(file);
+  return `https://thumb.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${encoded}/${width}px-${encoded}`;
 }
 
 /** slug -> { description, thumb } for every article that exists. */
@@ -42,8 +48,9 @@ async function details(client, articles) {
   return new Map(articles
     .filter((a) => info.get(a.title) && !info.get(a.title).missing)
     .map((a) => {
-      const { description = '', pageimage } = info.get(a.title);
-      return [a.slug, { description, thumb: pageimage ? picture(`File:${pageimage}`, 500) : null }];
+      const { description = '', pageimage, thumbnail } = info.get(a.title);
+      const thumb = thumbnail ? { src: thumbnail.source.split('?')[0], page: filePage(`File:${pageimage}`) } : null;
+      return [a.slug, { description, thumb }];
     }));
 }
 
@@ -91,7 +98,7 @@ export async function sync({ client, outDir }) {
         })),
       })).filter((g) => g.articles.length),
     })).filter((r) => r.groups.length),
-    gallery: gallery.map((p) => ({ ...p, ...picture(p.file, 960) })),
+    gallery: gallery.map((p) => ({ ...p, src: commonsThumb(p.file, 960), page: filePage(p.file) })),
   };
 
   await mkdir(outDir, { recursive: true });

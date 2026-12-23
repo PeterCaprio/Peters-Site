@@ -40,7 +40,7 @@ function fakeClient({ apiDown = false, page = userPage } = {}) {
       expect(new URL(url).searchParams.get('prop')).toBe('pageimages|description');
       return { query: {
         redirects: [{ from: 'Old Name', to: 'New Name' }],
-        pages: [{ title: 'New Name', pageimage: 'A.jpg', description: 'A peak' }, { title: 'Gone Peak', missing: true }] } };
+        pages: [{ title: 'New Name', pageimage: 'A.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a-500.jpg?utm_source=x' }, description: 'A peak' }, { title: 'Gone Peak', missing: true }] } };
     },
   };
 }
@@ -55,9 +55,9 @@ describe('sync', () => {
     expect(cards(d)).toHaveLength(1);
     expect(cards(d)[0]).toMatchObject({
       url: 'https://en.wikipedia.org/wiki/Old_Name', description: 'A peak',
-      thumb: { src: 'https://en.wikipedia.org/wiki/Special:FilePath/A.jpg?width=500', page: 'https://en.wikipedia.org/wiki/File:A.jpg' } });
+      thumb: { src: 'https://upload.wikimedia.org/a-500.jpg', page: 'https://en.wikipedia.org/wiki/File:A.jpg' } });
     expect(read(d).gallery[0]).toMatchObject({
-      src: 'https://en.wikipedia.org/wiki/Special:FilePath/A_view.jpg?width=960',
+      src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/A_view.jpg/960px-A_view.jpg',
       page: 'https://en.wikipedia.org/wiki/File:A_view.jpg' });
   });
   test('still saves every link when the API refuses, keeping earlier thumbnails', async () => {
@@ -66,7 +66,7 @@ describe('sync', () => {
     const result = await sync({ client: fakeClient({ apiDown: true }), outDir: d });
     expect(result.warning).toContain('429');
     expect(cards(d).map((a: any) => a.label)).toEqual(['Old Name', 'Gone Peak']);
-    expect(cards(d)[0].thumb.src).toBe('https://en.wikipedia.org/wiki/Special:FilePath/A.jpg?width=500');
+    expect(cards(d)[0].thumb.src).toBe('https://upload.wikimedia.org/a-500.jpg');
     expect(cards(d)[1].thumb).toBeNull();
   });
   test('refuses to replace content with an empty user page', async () => {
