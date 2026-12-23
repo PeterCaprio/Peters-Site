@@ -39,8 +39,8 @@ const sections = [
 
 <style>
   .hero { position: relative; height: min(88vh, 52rem); min-height: 26rem; overflow: hidden; }
-  .hero :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 70%; }
-  .hero::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(14 18 14 / 0.72)); }
+  .hero :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 12% 100%; }
+  .hero::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(14 18 14 / 0.6)); }
   .title { position: absolute; z-index: 1; inset: auto 0 0; color: #fff; padding-bottom: clamp(1rem, 4vw, 2.5rem); }
   .title h1 { margin: 0; }
   .sections { display: grid; gap: clamp(3rem, 8vw, 6rem); padding-top: clamp(3rem, 8vw, 6rem); }
@@ -51,6 +51,8 @@ const sections = [
   .entry:hover h2, .about:hover h2 { color: var(--grass); }
   .about { display: block; text-decoration: none; padding: clamp(2rem, 6vw, 4rem) 0; border-block: 1px solid var(--rule); }
   @media (min-width: 48rem) {
+    /* the hiker is bottom-left in the photo, so the name sits on the right */
+    .title h1 { text-align: right; }
     .entry { grid-template-columns: 7fr 4fr; }
     .entry:nth-of-type(2) { grid-template-columns: 4fr 7fr; }
     .entry:nth-of-type(2) :global(img) { order: 2; }

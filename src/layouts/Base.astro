@@ -16,6 +16,7 @@ const here = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -35,7 +36,7 @@ const here = Astro.url.pathname;
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap meta">
-        Article text comes from Wikipedia under
+        Article text comes from Wikipedia under{' '}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; photo credits are on each page.
       </div>
     </footer>

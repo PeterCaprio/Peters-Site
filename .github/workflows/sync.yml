@@ -1,0 +1,37 @@
+name: Sync Wikipedia
+on:
+  schedule:
+    - cron: '37 14 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - id: commit
+        run: |
+          # A new timestamp alone is not a change worth committing.
+          git add src/content/wiki
+          if git diff --cached --quiet -I'"syncedAt"'; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Wikipedia content"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  # Pushes made with the workflow token do not start other workflows, so deploy from here.
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
