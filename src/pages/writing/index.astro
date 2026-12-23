@@ -1,0 +1,65 @@
+---
+import ArticleCard from '../../components/ArticleCard.astro';
+import Scroller from '../../components/Scroller.astro';
+import Base from '../../layouts/Base.astro';
+import { getGallery, getRegions } from '../../lib/wiki';
+import { slugify } from '../../../scripts/lib/userpage.mjs';
+
+const regions = getRegions();
+const userPage = 'https://en.wikipedia.org/wiki/User:Peter_J._Caprio';
+---
+<Base title="Writing">
+  <header class="page-head contours">
+    <div class="wrap">
+      <h1>Writing</h1>
+      <p>Wikipedia articles, arranged as on <a href={userPage}>my user page</a>.</p>
+      {regions.length > 1 && (
+        <nav aria-label="Regions">
+          {regions.map((r) => <a href={`#${slugify(r.name)}`}>{r.name}</a>)}
+        </nav>
+      )}
+    </div>
+  </header>
+
+  {!regions.length && <p class="wrap">The articles have not been imported yet. They are listed on <a href={userPage}>Wikipedia</a>.</p>}
+
+  {regions.map((region) => (
+    <section class="wrap region" id={slugify(region.name)}>
+      <h2>{region.name}</h2>
+      {region.groups.map((group) => (
+        <div class="group">
+          <h3>{group.name}</h3>
+          <Scroller label={group.name}>
+            {group.articles.map((entry) => <ArticleCard entry={entry} />)}
+          </Scroller>
+        </div>
+      ))}
+      {getGallery(region.name).length > 0 && (
+        <div class="group gallery">
+          <h3>Photographs</h3>
+          <Scroller label={`${region.name} photographs`}>
+            {getGallery(region.name).map((p) => (
+              <li>
+                <figure>
+                  <img src={p.image!.src} width={p.image!.width} height={p.image!.height} alt={p.caption} loading="lazy" />
+                  <figcaption>{p.caption} <a href={p.image!.page}>{p.image!.credit}, {p.image!.license}</a></figcaption>
+                </figure>
+              </li>
+            ))}
+          </Scroller>
+        </div>
+      )}
+    </section>
+  ))}
+</Base>
+
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.5rem; }
+  .region { padding-top: 3.5rem; }
+  .group { margin-top: 2.25rem; }
+  h3 { padding-right: 6rem; }
+  figure { margin: 0; width: min(32rem, 85vw); }
+  .gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+  figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
+  figcaption a { font-size: 0.75rem; }
+</style>

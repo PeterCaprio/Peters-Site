@@ -1,0 +1,26 @@
+---
+import { href } from '../lib/url';
+import type { Entry } from '../lib/wiki';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+---
+<li>
+  <a href={href(`writing/${entry.slug}/`)}>
+    {entry.thumb
+      ? <img class="shot" src={entry.thumb.src} width={entry.thumb.width} height={entry.thumb.height} alt="" loading="lazy" />
+      : <div class="shot contours contour-placeholder" />}
+    <h4>{entry.label}</h4>
+    {entry.description && <p>{entry.description}</p>}
+  </a>
+  {entry.thumb && <a class="credit" href={entry.thumb.page}>Photo: {entry.thumb.credit}, {entry.thumb.license}</a>}
+</li>
+
+<style>
+  li { width: min(17rem, 78vw); }
+  a { display: block; text-decoration: none; }
+  .shot { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 3px; background-color: var(--paper-deep); }
+  h4 { font: 500 1.15rem/1.25 var(--serif); margin: 0.7rem 0 0.2rem; }
+  p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
+  a:hover h4 { color: var(--grass); }
+  .credit { margin-top: 0.35rem; font-size: 0.72rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
