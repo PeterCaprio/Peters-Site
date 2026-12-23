@@ -26,6 +26,13 @@ describe('parseUserPage', () => {
     expect(page.regions[1].groups.map((g) => g.name)).toEqual(expect.arrayContaining(
       ['Kaweah River Watershed', 'Sequoia National Park', 'Kings Canyon National Park', 'Sequoia Groves']));
   });
+  test('keeps the parent section of nested groups', () => {
+    const parents = Object.fromEntries(page.regions[1].groups.map((g) => [g.name, g.parent]));
+    expect(parents['Kaweah River Watershed']).toBe('Streams and Lakes');
+    expect(parents['Sequoia National Park']).toBe('Mountains');
+    expect(parents['Kings Canyon National Park']).toBe('Mountains');
+    expect(parents['Sequoia Groves']).toBeUndefined();
+  });
   test('reads the gallery, keeping captions that contain piped links whole', () => {
     expect(page.gallery).toHaveLength(30);
     const foxtail = page.gallery.find((p) => p.file === 'File:Foxtail Pines on Avalanche Pass.jpg')!;

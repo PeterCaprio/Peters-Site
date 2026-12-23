@@ -3,6 +3,8 @@
 A personal hub: Wikipedia writing, GitHub projects and photography. Built with Astro.
 
 ## Run it
+Needs Node 22.23.4 or newer.
+
 ```bash
 npm install
 ```

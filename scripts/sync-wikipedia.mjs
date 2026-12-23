@@ -22,7 +22,11 @@ async function pageInfo(client, titles) {
       action: 'query', titles: batch.join('|'), redirects: '1',
       prop: 'pageimages|description', piprop: 'name|thumbnail', pithumbsize: '500', pilimit: '50',
     }));
-    const hop = (list, t) => list?.find((x) => x.from === t)?.to ?? t;
+    // Follow chains (double redirects), stopping if one loops.
+    const hop = (list, t, seen = new Set([t])) => {
+      const next = list?.find((x) => x.from === t)?.to;
+      return next && !seen.has(next) ? hop(list, next, seen.add(next)) : t;
+    };
     for (const title of batch) {
       const final = hop(query.redirects, hop(query.normalized, title));
       out.set(title, query.pages.find((p) => p.title === final));
@@ -42,25 +46,30 @@ function commonsThumb(name, width) {
   return `https://thumb.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${encoded}/${width}px-${encoded}`;
 }
 
-/** slug -> { description, thumb } for every article that exists. */
+/** What Wikipedia says about each article: details by slug, and the titles it reports as missing. */
 async function details(client, articles) {
   const info = await pageInfo(client, [...new Set(articles.map((a) => a.title))]);
-  return new Map(articles
-    .filter((a) => info.get(a.title) && !info.get(a.title).missing)
-    .map((a) => {
-      const { description = '', pageimage, thumbnail } = info.get(a.title);
-      const thumb = thumbnail ? { src: thumbnail.source.split('?')[0], page: filePage(`File:${pageimage}`) } : null;
-      return [a.slug, { description, thumb }];
-    }));
+  const known = new Map();
+  const missing = new Set();
+  for (const a of articles) {
+    const page = info.get(a.title);
+    if (page?.missing) missing.add(a.title);
+    if (!page || page.missing) continue;
+    const { description = '', pageimage, thumbnail } = page;
+    const thumb = thumbnail ? { src: thumbnail.source.split('?')[0], page: filePage(`File:${pageimage}`) } : null;
+    known.set(a.slug, { description, thumb });
+  }
+  return { known, missing: [...missing] };
 }
 
-async function previousDetails(file) {
+/** The last run's details and missing titles, used when Wikipedia does not answer. */
+async function previousRun(file) {
   try {
-    const { regions } = JSON.parse(await readFile(file, 'utf8'));
-    return new Map(regions.flatMap((r) => r.groups.flatMap((g) => g.articles))
-      .map((a) => [a.slug, { description: a.description, thumb: a.thumb }]));
+    const { regions, skipped = [] } = JSON.parse(await readFile(file, 'utf8'));
+    const cards = regions.flatMap((r) => r.groups.flatMap((g) => g.articles));
+    return { known: new Map(cards.map((a) => [a.slug, { description: a.description, thumb: a.thumb }])), skipped };
   } catch {
-    return new Map();
+    return { known: new Map(), skipped: [] };
   }
 }
 
@@ -72,20 +81,22 @@ export async function sync({ client, outDir }) {
 
   const target = join(outDir, 'index.json');
   // Links come from the user page alone. Thumbnails are extra: if Wikipedia refuses, keep the ones we had.
-  let known, warning;
-  let skipped = [];
+  const previous = await previousRun(target);
+  let { known, skipped } = previous;
+  let warning;
   try {
-    known = await details(client, listed);
-    if (!known.size) throw new Error('Wikipedia returned no pages');
-    skipped = [...new Set(listed.filter((a) => !known.has(a.slug)).map((a) => a.title))];
+    const fresh = await details(client, listed);
+    if (!fresh.known.size) throw new Error('Wikipedia returned no pages');
+    known = new Map([...previous.known, ...fresh.known]);
+    skipped = fresh.missing;
   } catch (error) {
     warning = `Thumbnails not refreshed: ${error.message.slice(0, 120)}`;
-    known = await previousDetails(target);
   }
   const keep = (a) => !skipped.includes(a.title);
 
   const index = {
     syncedAt: new Date().toISOString(),
+    skipped,
     regions: regions.map((r) => ({
       name: r.name,
       groups: r.groups.map((g) => ({

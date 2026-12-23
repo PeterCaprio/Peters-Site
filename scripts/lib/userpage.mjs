@@ -32,6 +32,7 @@ export function parseUserPage(wikitext) {
   const seen = new Set();
   let region = null;
   let group = null;
+  let section = null; // the nearest level-3 heading
 
   for (const raw of wikitext.replace(/<gallery[\s\S]*?<\/gallery>/g, '').split('\n')) {
     const line = raw.trim();
@@ -40,9 +41,13 @@ export function parseUserPage(wikitext) {
     if (heading && heading[1].length === 2) {
       region = { name: clean(heading[2]), groups: [] };
       group = null;
+      section = null;
       regions.push(region);
     } else if (region && (heading || bold)) {
-      group = { name: clean(heading ? heading[2] : bold[1]), articles: [] };
+      const name = clean(heading ? heading[2] : bold[1]);
+      if (heading?.[1].length === 3) section = name;
+      const nested = section && heading?.[1].length !== 3;
+      group = { name, ...(nested && { parent: section }), articles: [] };
       region.groups.push(group);
     } else if (region && line.startsWith('*')) {
       const link = /\[\[([^|\]]+)(?:\|([^\]]*))?\]\]/.exec(line);

@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 
 export interface Image { src: string; page: string }
 export interface Entry { title: string; label: string; slug: string; url: string; description: string; thumb: Image | null }
-export interface Region { name: string; groups: { name: string; articles: Entry[] }[] }
+export interface Region { name: string; groups: { name: string; parent?: string; articles: Entry[] }[] }
 export interface Photo { file: string; caption: string; region: string; src: string; page: string }
 
 function index(): { regions: Region[]; gallery: Photo[] } {

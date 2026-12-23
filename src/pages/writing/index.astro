@@ -28,6 +28,7 @@ const userPage = 'https://en.wikipedia.org/wiki/User:Peter_J._Caprio';
       <h2>{region.name}</h2>
       {region.groups.map((group) => (
         <div class="group">
+          {group.parent && <p class="parent meta">{group.parent}</p>}
           <h3>{group.name}</h3>
           <Scroller label={group.name}>
             {group.articles.map((entry) => <ArticleCard entry={entry} />)}
@@ -58,6 +59,7 @@ const userPage = 'https://en.wikipedia.org/wiki/User:Peter_J._Caprio';
   .region { padding-top: 3.5rem; }
   .group { margin-top: 2.25rem; }
   h3 { padding-right: 6rem; }
+  .parent { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
   figure { margin: 0; width: min(32rem, 85vw); }
   .gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
   figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }

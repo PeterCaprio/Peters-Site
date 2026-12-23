@@ -65,9 +65,20 @@ describe('sync', () => {
     await sync({ client: fakeClient(), outDir: d });
     const result = await sync({ client: fakeClient({ apiDown: true }), outDir: d });
     expect(result.warning).toContain('429');
-    expect(cards(d).map((a: any) => a.label)).toEqual(['Old Name', 'Gone Peak']);
+    // Gone Peak was found missing last time, so it stays out.
+    expect(cards(d).map((a: any) => a.label)).toEqual(['Old Name']);
     expect(cards(d)[0].thumb.src).toBe('https://upload.wikimedia.org/a-500.jpg');
-    expect(cards(d)[1].thumb).toBeNull();
+  });
+  test('follows a chain of redirects and keeps a title the reply does not mention', async () => {
+    const d = dir();
+    const client = {
+      getText: async () => userPage,
+      getJson: async () => ({ query: {
+        redirects: [{ from: 'Old Name', to: 'Middle' }, { from: 'Middle', to: 'New Name' }],
+        pages: [{ title: 'New Name', description: 'A peak' }] } }),
+    };
+    expect(await sync({ client, outDir: d })).toMatchObject({ articles: 2, skipped: [] });
+    expect(cards(d)[0].description).toBe('A peak');
   });
   test('refuses to replace content with an empty user page', async () => {
     const d = dir();
