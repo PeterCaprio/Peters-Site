@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { about } from '../data/about';
+import ridge from '../assets/photos/ridge.jpg';
+---
+<Base title="About">
+  <header class="page-head contours">
+    <div class="wrap"><h1>About</h1></div>
+  </header>
+  <div class="wrap body">
+    {about.length
+      ? about.map((paragraph) => <p>{paragraph}</p>)
+      : <p class="placeholder">[Your introduction goes here. Edit src/data/about.ts.]</p>}
+    <p>Find me on <a href="https://en.wikipedia.org/wiki/User:Peter_J._Caprio">Wikipedia</a> and <a href="https://github.com/PeterCaprio">GitHub</a>.</p>
+    <Image src={ridge} alt="Golden grass hills under storm clouds with a short rainbow" widths={[640, 1100]} sizes="(min-width: 48rem) 44rem, 100vw" />
+  </div>
+</Base>
+
+<style>
+  .body { max-width: 49rem; padding-top: 2.5rem; font-size: 1.125rem; }
+  .placeholder { border: 1px dashed var(--grass); padding: 1rem; color: var(--ink-soft); }
+  .body :global(img) { margin-top: 2.5rem; border-radius: 3px; }
+</style>

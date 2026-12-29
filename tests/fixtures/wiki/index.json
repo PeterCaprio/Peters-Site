@@ -1,0 +1,6 @@
+{"syncedAt":"2026-01-01T00:00:00.000Z",
+ "regions":[{"name":"Test Region","groups":[
+   {"name":"Peaks","articles":[{"title":"Some Peak","label":"Some Peak","slug":"some-peak","url":"https://en.wikipedia.org/wiki/Some_Peak","description":"A test peak",
+     "thumb":{"src":"https://en.wikipedia.org/wiki/Special:FilePath/A.jpg?width=500","page":"https://en.wikipedia.org/wiki/File:A.jpg"}}]},
+   {"name":"Streams","articles":[{"title":"Bare Creek","label":"Bare Creek","slug":"bare-creek","url":"https://en.wikipedia.org/wiki/Bare_Creek","description":"","thumb":null}]}]}],
+ "gallery":[{"file":"File:A.jpg","caption":"A test view","region":"Test Region","src":"https://en.wikipedia.org/wiki/Special:FilePath/A.jpg?width=960","page":"https://en.wikipedia.org/wiki/File:A.jpg"}]}

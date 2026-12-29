@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import sierra from '../assets/photos/sierra.jpg';
+import aspens from '../assets/photos/aspens.jpg';
+import ridge from '../assets/photos/ridge.jpg';
+
+const sections = [
+  { title: 'Writing', path: 'writing/', image: aspens, alt: 'Yellow aspens and dark conifers below a long forested ridge',
+    text: 'Wikipedia articles on the geography of the San Francisco Bay Area, the Sierra Nevada and Colorado.' },
+  { title: 'Projects', path: 'projects/', image: ridge, alt: 'Golden grass hills under storm clouds with a short rainbow',
+    text: 'Code, maps and trip reports, grouped by subject.' },
+];
+---
+<Base overlayNav>
+  <section class="hero">
+    <Image src={sierra} alt="A backpacker on a trail above a deep granite canyon ringed by peaks"
+      widths={[640, 1100, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap title"><h1>Peter J. Caprio</h1></div>
+  </section>
+
+  <div class="wrap sections">
+    {sections.map((s) => (
+      <a class="entry" href={href(s.path)}>
+        <Image src={s.image} alt={s.alt} widths={[480, 800, 1100]} sizes="(min-width: 48rem) 56vw, 100vw" />
+        <div>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+        </div>
+      </a>
+    ))}
+    <a class="about contours" href={href('about/')}>
+      <h2>About</h2>
+      <p>Who is behind all this.</p>
+    </a>
+  </div>
+</Base>
+
+<style>
+  .hero { position: relative; height: min(88vh, 52rem); min-height: 26rem; overflow: hidden; }
+  .hero :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 12% 100%; }
+  .hero::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(14 18 14 / 0.6)); }
+  .title { position: absolute; z-index: 1; inset: auto 0 0; color: #fff; padding-bottom: clamp(1rem, 4vw, 2.5rem); }
+  .title h1 { margin: 0; }
+  .sections { display: grid; gap: clamp(3rem, 8vw, 6rem); padding-top: clamp(3rem, 8vw, 6rem); }
+  .entry { display: grid; gap: 1.25rem 3rem; align-items: end; text-decoration: none; }
+  .entry :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+  .entry h2, .about h2 { margin-bottom: 0.3em; }
+  .entry p, .about p { margin: 0; max-width: 28rem; color: var(--ink-soft); }
+  .entry:hover h2, .about:hover h2 { color: var(--grass); }
+  .about { display: block; text-decoration: none; padding: clamp(2rem, 6vw, 4rem) 0; border-block: 1px solid var(--rule); }
+  @media (min-width: 48rem) {
+    /* the hiker is bottom-left in the photo, so the name sits on the right */
+    .title h1 { text-align: right; }
+    .entry { grid-template-columns: 7fr 4fr; }
+    .entry:nth-of-type(2) { grid-template-columns: 4fr 7fr; }
+    .entry:nth-of-type(2) :global(img) { order: 2; }
+  }
+</style>

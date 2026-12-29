@@ -1,0 +1,45 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="scroller">
+  <div class="arrows" hidden>
+    <button type="button" data-dir="-1" aria-label={`Scroll ${label} back`}>←</button>
+    <button type="button" data-dir="1" aria-label={`Scroll ${label} forward`}>→</button>
+  </div>
+  <ul tabindex="0" aria-label={label}><slot /></ul>
+</div>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('.scroller')) {
+    const list = el.querySelector('ul')!;
+    const arrows = el.querySelector<HTMLElement>('.arrows')!;
+    const buttons = arrows.querySelectorAll('button');
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      arrows.hidden = max < 2;
+      buttons[0].disabled = list.scrollLeft < 2;
+      buttons[1].disabled = list.scrollLeft > max - 2;
+    };
+    for (const b of buttons)
+      b.addEventListener('click', () => list.scrollBy({ left: Number(b.dataset.dir) * list.clientWidth * 0.8 }));
+    list.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(list);
+  }
+</script>
+
+<style>
+  .scroller { position: relative; }
+  .arrows { position: absolute; right: 0; bottom: 100%; margin-bottom: 0.4rem; display: flex; gap: 0.4rem; }
+  .arrows[hidden] { display: none; }
+  button { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--grass); color: var(--grass); }
+  button:disabled { opacity: 0.35; cursor: default; }
+  ul {
+    list-style: none; margin: 0; padding: 0.25rem 0 1rem;
+    display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+  }
+  ul > :global(li) { flex: 0 0 auto; scroll-snap-align: start; }
+  @media (prefers-reduced-motion: reduce) { ul { scroll-behavior: auto; } }
+</style>

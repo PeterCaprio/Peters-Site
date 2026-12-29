@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/source-sans-3';
+import '../styles/theme.css';
+import { href } from '../lib/url';
+
+interface Props { title?: string; description?: string; overlayNav?: boolean }
+const { title, description = 'Writing, projects and photographs by Peter J. Caprio.', overlayNav = false } = Astro.props;
+const fullTitle = title ? `${title} · Peter J. Caprio` : 'Peter J. Caprio';
+const nav = [['Writing', 'writing/'], ['Projects', 'projects/'], ['About', 'about/']];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={['site', { overlay: overlayNav }]}>
+      <div class="wrap bar">
+        <a class="home" href={href('/')}>Peter J. Caprio</a>
+        <nav aria-label="Main">
+          {nav.map(([label, path]) => (
+            <a href={href(path)} aria-current={here.startsWith(href(path)) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap meta">
+        Article thumbnails and gallery photos come from Wikipedia and Wikimedia Commons; follow each for credit and license.
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--paper); padding: 0.5rem 1rem; }
+  header.site { border-bottom: 1px solid var(--rule); }
+  header.overlay { position: absolute; inset: 0 0 auto; z-index: 3; border: 0; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
+  header.overlay a:hover { color: var(--grass-bright); }
+  header.overlay { background: linear-gradient(rgb(20 24 20 / 0.55), transparent); }
+  .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; justify-content: space-between; padding-block: 1rem; }
+  .home { font: 600 1.15rem var(--serif); text-decoration: none; }
+  nav { display: flex; gap: 1.4rem; }
+  nav a { text-decoration: none; border-bottom: 2px solid transparent; }
+  nav a[aria-current='page'] { border-color: var(--grass-bright); }
+  footer { margin-top: 5rem; border-top: 1px solid var(--rule); padding-block: 2rem; }
+</style>

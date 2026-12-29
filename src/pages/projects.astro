@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { groupProjects, projects } from '../data/projects';
+import { href } from '../lib/url';
+const groups = groupProjects(projects);
+---
+<Base title="Projects">
+  <header class="page-head contours">
+    <div class="wrap">
+      <h1>Projects</h1>
+      <p>Code, maps and trip reports, grouped by subject.</p>
+    </div>
+  </header>
+
+  {!groups.length && <p class="wrap empty">No projects are posted yet.</p>}
+
+  {groups.map(({ group, projects }) => (
+    <section class="wrap">
+      <h2>{group}</h2>
+      {projects.map((p) => (
+        <article>
+          {p.image && <img src={href(p.image)} alt="" loading="lazy" />}
+          <div>
+            <h3><a href={`https://github.com/${p.repo}`}>{p.title}</a></h3>
+            <p>{p.description}</p>
+            <p class="meta">{p.repo}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+</Base>
+
+<style>
+  section { padding-top: 3.5rem; }
+  .empty { padding-top: 3rem; color: var(--ink-soft); }
+  article { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+  article img { width: 14rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+  article div { flex: 1 1 18rem; max-width: 44rem; }
+  h3 { margin-bottom: 0.35rem; }
+  article p { margin: 0 0 0.4rem; }
+</style>
